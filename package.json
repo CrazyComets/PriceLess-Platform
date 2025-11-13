@@ -21,7 +21,9 @@
   },
   "dependencies": {
     "@mysten/sui": "^1.44.0",
+    "@mysten/sui.js": "^0.54.1",
     "@prisma/client": "^6.19.0",
+    "dotenv": "^17.2.3",
     "prisma": "^6.19.0"
   }
 }

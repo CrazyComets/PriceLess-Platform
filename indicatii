@@ -1,0 +1,12 @@
+Exemplu:
+
+Terminal1:
+ npm run dev
+
+Terminal2
+sui client call \
+  --package 0x6b46db862dbe36a154cf402444b23e13cfba807a7012e9e019b484eaeb565309 \
+  --module counter \
+  --function add_value \
+  --args 0xb99bfb5ba5a4a602ac21fd616435cab154d0c9e9073edd438f03335db5353cdc 5 \
+  --gas-budget 3000000

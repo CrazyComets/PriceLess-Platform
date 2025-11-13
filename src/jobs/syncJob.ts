@@ -1,5 +1,7 @@
 import prisma from '../db/prismaClient';
-import { updateCounter } from '../sui/counterClient.js';
+import { updateCounter } from '../sui/counterClient';
+
+let lastSeenId = 0;
 
 export async function syncJob() {
   try {
@@ -8,15 +10,19 @@ export async function syncJob() {
     });
 
     if (!row) {
-      console.log('⚠️ No data found in database.');
+      console.log('No data found in database.');
       return;
     }
 
-    const number = row.number; // <-- aici e câmpul corect din DB
-    console.log(`📦 Sending number ${number} to smart contract...`);
+    if (row.id === lastSeenId) {
+      console.log('No new updates.');
+      return;
+    }
 
-    await updateCounter(number);
+    lastSeenId = row.id;
+    console.log(`Sending number ${row.number} to smart contract...`);
+    await updateCounter(row.number);
   } catch (error) {
-    console.error('❌ Sync job failed:', error);
+    console.error('Error in syncJob:', error);
   }
 }
